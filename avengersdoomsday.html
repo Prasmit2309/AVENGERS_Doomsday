@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvel — The Road to Doomsday</title>
+
+<style>
+:root {
+    --paper: #f1eadb;
+    --ink: #211d19;
+    --red: #bd2925;
+    --muted: #71695e;
+    --line: #c9bda9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    border-bottom: 3px solid var(--ink);
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 5%;
+    border-bottom: 1px solid var(--line);
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.masthead {
+    text-align: center;
+    padding: 25px 15px 20px;
+}
+
+.masthead h1 {
+    font-size: clamp(42px, 9vw, 100px);
+    line-height: .95;
+    letter-spacing: -5px;
+    font-weight: 900;
+}
+
+.masthead p {
+    margin-top: 12px;
+    color: var(--muted);
+    font: 11px Arial, sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 13px;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    font: bold 11px Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+.hero {
+    padding: 55px 0 45px;
+    border-bottom: 1px solid var(--ink);
+}
+
+.eyebrow {
+    color: var(--red);
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero h2 {
+    max-width: 850px;
+    margin: 15px 0;
+    font-size: clamp(45px, 8vw, 88px);
+    line-height: .98;
+    letter-spacing: -3px;
+}
+
+.hero h2 span {
+    color: var(--red);
+}
+
+.hero p {
+    max-width: 650px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.hero-art {
+    margin-top: 35px;
+    min-height: 300px;
+    background: #17191d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 50%, #6b2925 0, transparent 38%),
+        radial-gradient(circle at 20% 20%, #41434b 0, transparent 30%);
+    opacity: .8;
+}
+
+.hero-art div {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-art h3 {
+    font-size: clamp(35px, 7vw, 75px);
+    line-height: 1;
+    letter-spacing: 3px;
+}
+
+.hero-art p {
+    color: #ddd;
+    margin-top: 15px;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.section {
+    padding: 55px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 5vw, 43px);
+    letter-spacing: -1px;
+}
+
+.section-heading span {
+    color: var(--red);
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+.feature {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.feature-art {
+    min-height: 280px;
+    background: #272a31;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.feature-art h3 {
+    font-size: 46px;
+    line-height: 1;
+}
+
+.feature-copy h3 {
+    font-size: 35px;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.feature-copy p {
+    margin-bottom: 13px;
+    color: var(--muted);
+}
+
+.excited {
+    color: var(--red);
+    font-weight: bold;
+    font-style: italic;
+}
+
+.comic-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.comic-card {
+    border: 1px solid var(--line);
+    padding: 10px;
+    background: #e9dfcd;
+}
+
+.comic-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: #d3c7b5;
+}
+
+.comic-card h3 {
+    font-size: 19px;
+    margin: 12px 0 3px;
+}
+
+.comic-card p {
+    color: var(--muted);
+    font: 11px Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.comic-card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--red);
+    font: bold 11px Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters button,
+.reveal-button {
+    padding: 9px 16px;
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    cursor: pointer;
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.filters button.active,
+.filters button:hover,
+.reveal-button:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+}
+
+.film-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 35px;
+}
+
+.film {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.film .year {
+    color: var(--red);
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+.film h3 {
+    font-size: 23px;
+    margin: 4px 0;
+}
+
+.film p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.quote-band {
+    padding: 65px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+}
+
+.quote-band blockquote {
+    max-width: 750px;
+    margin: auto;
+    font-size: clamp(25px, 5vw, 45px);
+    line-height: 1.2;
+    font-style: italic;
+}
+
+.quote-band p {
+    margin-top: 18px;
+    color: #c7b9a7;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
