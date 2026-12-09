@@ -354,3 +354,162 @@ nav a:hover {
     letter-spacing: 3px;
     text-transform: uppercase;
 }
+
+.timeline {
+    border-left: 2px solid var(--red);
+    margin-left: 10px;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    left: -31px;
+    top: 9px;
+}
+
+.timeline-item span {
+    color: var(--red);
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+.timeline-item h3 {
+    font-size: 24px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+}
+
+.fan-box {
+    padding: 30px;
+    border: 1px solid var(--ink);
+    text-align: center;
+}
+
+.fan-box h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+#fan-message {
+    display: none;
+    margin-top: 20px;
+    color: var(--red);
+    font-size: 22px;
+    font-style: italic;
+}
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    color: var(--muted);
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+    .feature {
+        grid-template-columns: 1fr;
+    }
+
+    .comic-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .film-list {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    .topline {
+        font-size: 9px;
+    }
+
+    .masthead h1 {
+        letter-spacing: -2px;
+    }
+}
+
+@media (max-width: 430px) {
+    .comic-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="topline">
+        <span>A Marvel fan publication</span>
+        <span>Special edition · 2026</span>
+    </div>
+
+    <div class="masthead">
+        <h1>MARVEL</h1>
+        <p>The stories. The heroes. The universe.</p>
+    </div>
+</header>
+
+<nav>
+    <a href="#doomsday">Doomsday</a>
+    <a href="#comic-gallery">Comic covers</a>
+    <a href="#films">Films</a>
+    <a href="#history">History</a>
+    <a href="#fan-page">Fan page</a>
+</nav>
+
+<main class="container">
+
+    <section class="hero" id="doomsday">
+        <div class="eyebrow">The next chapter begins</div>
+        <h2>THE ROAD TO <span>DOOMSDAY.</span></h2>
+        <p>
+            From the earliest comic-book adventures to the biggest cinematic
+            moments, the Marvel Universe has always been about extraordinary
+            characters, impossible challenges and stories that bring people
+            together.
+        </p>
+
+        <div class="hero-art">
+            <div>
+                <h3>AVENGERS<br>DOOMSDAY</h3>
+                <p>A new era is approaching</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>The next big event</h2>
+            <span>01 / FEATURE</span>
+        </div>
+
+        <div class=""feature">
+            <div class=""feature-art">
+                <h3>THE<br>AVENGERS<br>ASSEMBLE!!<br>again...</h3>
+            </div>
+
+            <div class=""feature-copy">
+                <div class=""eyebrow">Avengers: Doomsday</div>
+                <h3>A new chapter for Earth's Mightiest Heroes.</h3>
+                <p>
+                    The Avengers have faced powerful enemies, cosmic threats
+                    and challenges that seemed impossible to overcome.
+                    Now, another major eve
