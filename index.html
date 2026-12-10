@@ -525,8 +525,8 @@ footer {
 </head>
 
 
-<audio id="background-music" loop>
-    <source src="soundtrack.mp3" type="audio/mpeg">
+<audio id="background-music" loop preload="auto">
+    <source src="./soundtrack.mp3" type="audio/mpeg">
 </audio>
 
 <button id="music-toggle" class="music-button">
@@ -925,12 +925,14 @@ filterButtons.forEach(button => {
 const revealButton = document.getElementById("reveal-button");
 const fanMessage = document.getElementById("fan-message");
 
-revealButton.addEventListener("click", () => {
-    const isVisible = fanMessage.style.display === "block";
+if (revealButton && fanMessage) {
+    revealButton.addEventListener("click", () => {
+        const isVisible = fanMessage.style.display === "block";
 
-    fanMessage.style.display = isVisible ? "none" : "block";
-    revealButton.textContent = isVisible ? "Open message" : "Close message";
-});
+        fanMessage.style.display = isVisible ? "none" : "block";
+        revealButton.textContent = isVisible ? "Open message" : "Close message";
+    });
+}
 
 
 
