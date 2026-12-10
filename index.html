@@ -172,6 +172,25 @@ nav a:hover {
     text-transform: uppercase;
 }
 
+.music-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--red);
+    padding: 12px 18px;
+    font: bold 11px Arial, sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.music-button:hover {
+    background: var(--red);
+}
+
+
 .section {
     padding: 55px 0;
     border-bottom: 1px solid var(--line);
@@ -504,6 +523,16 @@ footer {
 }
 </style>
 </head>
+
+
+<audio id="background-music" loop>
+    <source src="soundtrack.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle" class="music-button">
+    ▶ Play music
+</button>
+
 
 <body>
 
@@ -902,6 +931,28 @@ revealButton.addEventListener("click", () => {
     fanMessage.style.display = isVisible ? "none" : "block";
     revealButton.textContent = isVisible ? "Open message" : "Close message";
 });
+
+
+
+const music = document.getElementById("background-music");
+const musicButton = document.getElementById("music-toggle");
+
+music.volume = 0.25;
+
+musicButton.addEventListener("click", async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.textContent = "❚❚ Pause music";
+        } catch (error) {
+            musicButton.textContent = "Unable to play music";
+        }
+    } else {
+        music.pause();
+        musicButton.textContent = "▶ Play music";
+    }
+});
+
 </script>
 
 </body>
