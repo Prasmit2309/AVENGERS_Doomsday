@@ -8,6 +8,7 @@ a webstie about the movie i cant wait to watch and all about the avengers series
 4. a timeline of the story
 5. a teaser and trailer section, it shows 2 teasers and 1 trailer.
 6. a nice and simple layout.
+7. and a music player which can play music from avengers infinity war, becasue they had the best music.
 
 
 ## how did i make it and why?
