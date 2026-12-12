@@ -5,535 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marvel — The Road to Doomsday</title>
-
-<style>
-:root {
-    --paper: #f1eadb;
-    --ink: #211d19;
-    --red: #bd2925;
-    --muted: #71695e;
-    --line: #c9bda9;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.65;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-header {
-    border-bottom: 3px solid var(--ink);
-}
-
-.topline {
-    display: flex;
-    justify-content: space-between;
-    padding: 9px 5%;
-    border-bottom: 1px solid var(--line);
-    font: 11px Arial, sans-serif;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.masthead {
-    text-align: center;
-    padding: 25px 15px 20px;
-}
-
-.masthead h1 {
-    font-size: clamp(42px, 9vw, 100px);
-    line-height: .95;
-    letter-spacing: -5px;
-    font-weight: 900;
-}
-
-.masthead p {
-    margin-top: 12px;
-    color: var(--muted);
-    font: 11px Arial, sans-serif;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-}
-
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    padding: 13px;
-    background: var(--paper);
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    font: bold 11px Arial, sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-nav a:hover {
-    color: var(--red);
-}
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 0 25px;
-}
-
-.hero {
-    padding: 55px 0 45px;
-    border-bottom: 1px solid var(--ink);
-}
-
-.eyebrow {
-    color: var(--red);
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-.hero h2 {
-    max-width: 850px;
-    margin: 15px 0;
-    font-size: clamp(45px, 8vw, 88px);
-    line-height: .98;
-    letter-spacing: -3px;
-}
-
-.hero h2 span {
-    color: var(--red);
-}
-
-.hero p {
-    max-width: 650px;
-    margin-top: 20px;
-    color: var(--muted);
-    font-size: 18px;
-}
-
-.hero-art {
-    margin-top: 35px;
-    min-height: 300px;
-    background: #17191d;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 35px;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-art::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 50% 50%, #6b2925 0, transparent 38%),
-        radial-gradient(circle at 20% 20%, #41434b 0, transparent 30%);
-    opacity: .8;
-}
-
-.hero-art div {
-    position: relative;
-    z-index: 1;
-}
-
-.hero-art h3 {
-    font-size: clamp(35px, 7vw, 75px);
-    line-height: 1;
-    letter-spacing: 3px;
-}
-
-.hero-art p {
-    color: #ddd;
-    margin-top: 15px;
-    font: 11px Arial, sans-serif;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-}
-
-.music-button {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 100;
-    background: var(--ink);
-    color: var(--paper);
-    border: 1px solid var(--red);
-    padding: 12px 18px;
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: 1px;
-    cursor: pointer;
-}
-
-.music-button:hover {
-    background: var(--red);
-}
-
-
-.section {
-    padding: 55px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 15px;
-    margin-bottom: 25px;
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: 12px;
-}
-
-.section-heading h2 {
-    font-size: clamp(27px, 5vw, 43px);
-    letter-spacing: -1px;
-}
-
-.section-heading span {
-    color: var(--red);
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: 2px;
-}
-
-.feature {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 35px;
-    align-items: center;
-}
-
-.feature-art {
-    min-height: 280px;
-    background: #272a31;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 25px;
-}
-
-.feature-art h3 {
-    font-size: 46px;
-    line-height: 1;
-}
-
-.feature-copy h3 {
-    font-size: 35px;
-    line-height: 1.1;
-    margin-bottom: 15px;
-}
-
-.feature-copy p {
-    margin-bottom: 13px;
-    color: var(--muted);
-}
-
-.excited {
-    color: var(--red);
-    font-weight: bold;
-    font-style: italic;
-}
-
-.comic-gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.comic-card {
-    border: 1px solid var(--line);
-    padding: 10px;
-    background: #e9dfcd;
-}
-
-.comic-card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    background: #d3c7b5;
-}
-
-.comic-card h3 {
-    font-size: 19px;
-    margin: 12px 0 3px;
-}
-
-.comic-card p {
-    color: var(--muted);
-    font: 11px Arial, sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.comic-card a {
-    display: inline-block;
-    margin-top: 10px;
-    color: var(--red);
-    font: bold 11px Arial, sans-serif;
-    text-transform: uppercase;
-}
-
-.filters {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-.filters button,
-.reveal-button {
-    padding: 9px 16px;
-    background: transparent;
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    cursor: pointer;
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.filters button.active,
-.filters button:hover,
-.reveal-button:hover {
-    background: var(--red);
-    border-color: var(--red);
-    color: white;
-}
-
-.film-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0 35px;
-}
-
-.film {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.film .year {
-    color: var(--red);
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: 2px;
-}
-
-.film h3 {
-    font-size: 23px;
-    margin: 4px 0;
-}
-
-.film p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.quote-band {
-    padding: 65px 20px;
-    background: var(--ink);
-    color: var(--paper);
-    text-align: center;
-}
-
-.quote-band blockquote {
-    max-width: 750px;
-    margin: auto;
-    font-size: clamp(25px, 5vw, 45px);
-    line-height: 1.2;
-    font-style: italic;
-}
-
-.quote-band p {
-    margin-top: 18px;
-    color: #c7b9a7;
-    font: 11px Arial, sans-serif;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-.timeline {
-    border-left: 2px solid var(--red);
-    margin-left: 10px;
-    padding-left: 25px;
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 30px;
-}
-
-.timeline-item::before {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    background: var(--red);
-    border-radius: 50%;
-    left: -31px;
-    top: 9px;
-}
-
-.timeline-item span {
-    color: var(--red);
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: 2px;
-}
-
-.timeline-item h3 {
-    font-size: 24px;
-}
-
-.timeline-item p {
-    color: var(--muted);
-}
-
-.fan-box {
-    padding: 30px;
-    border: 1px solid var(--ink);
-    text-align: center;
-}
-
-.fan-box h2 {
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-#fan-message {
-    display: none;
-    margin-top: 20px;
-    color: var(--red);
-    font-size: 22px;
-    font-style: italic;
-}
-
-footer {
-    padding: 30px 15px;
-    text-align: center;
-    color: var(--muted);
-    font: 10px Arial, sans-serif;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.video-feature {
-    margin-top: 30px;
-    text-align: left;
-}
-
-.video-label {
-    color: var(--red);
-    font: bold 11px Arial, sans-serif;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
-
-.video-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #17191d;
-    overflow: hidden;
-}
-
-.video-frame iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.teaser-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    margin-top: 25px;
-    text-align: left;
-}
-
-.video-card {
-    min-width: 0;
-}
-
-.fan-box .excited {
-    margin-top: 30px;
-    font-size: 19px;
-}
-
-@media (max-width: 600px) {
-    .teaser-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-@media (max-width: 700px) {
-    .feature {
-        grid-template-columns: 1fr;
-    }
-
-    .comic-gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .film-list {
-        grid-template-columns: 1fr;
-    }
-
-    nav {
-        gap: 13px;
-    }
-
-    .topline {
-        font-size: 9px;
-    }
-
-    .masthead h1 {
-        letter-spacing: -2px;
-    }
-}
-
-@media (max-width: 430px) {
-    .comic-gallery {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
 </head>
-
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js"></script>
 
 <audio id="background-music" loop preload="auto">
     <source src="./soundtrack.mp3" type="audio/mpeg">
 </audio>
-
 <button id="music-toggle" class="music-button">
     ▶ Play music
 </button>
-
-
 <body>
 
 <header>
@@ -733,7 +214,7 @@ footer {
             <article class="film" data-saga="infinity">
                 <div class="year">2019</div>
                 <h3>Avengers: Endgame</h3>
-                <p>A major turning point in the Infinity Saga.</p>
+                <p>A major turning point in the Infinity Saga as tony stark sacrifices himsekf for the world.</p>
             </article>
 
             <article class="film" data-saga="multiverse">
@@ -813,8 +294,8 @@ footer {
                 <span>2008</span>
                 <h3>The MCU begins</h3>
                 <p>
-                    Iron Man introduced audiences to a connected cinematic
-                    universe that would grow over the following years.
+                    Iron Man introduced audiences to the world of superheros
+                    that would grow over the following years
 					And began an insane series of movies.
                 </p>
             </div>
@@ -851,9 +332,13 @@ footer {
     <div class="video-feature">
         <div class="video-label">OFFICIAL TRAILER</div>
         <div class="video-frame">
-            <iframe
-                src="https://www.youtube.com/watch?v=Wb8Tq_HD4E8&pp=ygUZYXZlbmdlcnMgZG9vbXNkYXkgdHJhaWxlcg%3D%3D"
-                title="Avengers Doomsday Official Trailer"
+            <iframe 
+                width="560" height="315" 
+                src="https://www.youtube.com/embed/Wb8Tq_HD4E8?si=hMIr70AVsUK1h7Yn" 
+                title="YouTube video player" frameborder="0" allow="accelerometer; 
+                autoplay; clipboard-write; encrypted-media; 
+                gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
                 allowfullscreen>
             </iframe>
         </div>
@@ -863,9 +348,13 @@ footer {
         <div class="video-card">
             <div class="video-label">TEASER 01</div>
             <div class="video-frame">
-                <iframe
-                    src="https://www.youtube.com/watch?v=iUmHyeNfcXo&pp=ygUZYXZlbmdlcnMgZG9vbXNkYXkgdHJhaWxlcg%3D%3D"
-                    title="Avengers Doomsday Teaser 1"
+                <iframe 
+                    width="560" height="315" 
+                    src="https://www.youtube.com/embed/iUmHyeNfcXo?si=itTdH5LGR7IJgeK0" 
+                    title="YouTube video player" frameborder="0" allow="accelerometer; 
+                    autoplay; clipboard-write; encrypted-media; 
+                    gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
                     allowfullscreen>
                 </iframe>
             </div>
@@ -874,9 +363,12 @@ footer {
         <div class="video-card">
             <div class="video-label">TEASER 02</div>
             <div class="video-frame">
-                <iframe
-                    src="https://www.youtube.com/watch?v=X1aFkAkFASk&pp=ygUZYXZlbmdlcnMgZG9vbXNkYXkgdHJhaWxlcg%3D%3D"
-                    title="Avengers Doomsday Teaser 2"
+                <iframe width="560" height="315" 
+                    src="https://www.youtube.com/embed/X1aFkAkFASk?si=dvFAI1lukNE8lDGm" 
+                    title="YouTube video player" frameborder="0" allow="accelerometer; 
+                    autoplay; clipboard-write; encrypted-media; 
+                    gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
                     allowfullscreen>
                 </iframe>
             </div>
@@ -898,64 +390,7 @@ footer {
     All characters, comic covers and trademarks belong to their respective owners.
 </footer>
 
-<script>
-const filterButtons = document.querySelectorAll(".filters button");
-const films = document.querySelectorAll(".film");
 
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-
-        filterButtons.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        films.forEach(film => {
-            if (filter === "all" || film.dataset.saga === filter) {
-                film.style.display = "";
-            } else {
-                film.style.display = "none";
-            }
-        });
-    });
-});
-
-const revealButton = document.getElementById("reveal-button");
-const fanMessage = document.getElementById("fan-message");
-
-if (revealButton && fanMessage) {
-    revealButton.addEventListener("click", () => {
-        const isVisible = fanMessage.style.display === "block";
-
-        fanMessage.style.display = isVisible ? "none" : "block";
-        revealButton.textContent = isVisible ? "Open message" : "Close message";
-    });
-}
-
-
-
-const music = document.getElementById("background-music");
-const musicButton = document.getElementById("music-toggle");
-
-music.volume = 0.25;
-
-musicButton.addEventListener("click", async () => {
-    if (music.paused) {
-        try {
-            await music.play();
-            musicButton.textContent = "❚❚ Pause music";
-        } catch (error) {
-            musicButton.textContent = "Unable to play music";
-        }
-    } else {
-        music.pause();
-        musicButton.textContent = "▶ Play music";
-    }
-});
-
-</script>
 
 </body>
 </html>
